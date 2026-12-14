@@ -7,3 +7,7 @@ Implemented adapters: Europe PMC, Crossref, OpenAlex. Ranking: optional easyScho
 
 ## Test
 From `research-literature-automation`: `python -m unittest discover -s tests`. Offline tests cover deduplication and selection policy; live API, GitHub Actions and PDF upload require user-authorized validation. This is a preview, not a production-certified release.
+
+## User Guide
+
+[Chinese User Guide](USER_GUIDE_CN.md)
