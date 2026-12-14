@@ -1,0 +1,33 @@
+name: Research literature automation
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: 'Allow Zotero writes'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: literature-automation
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
+      ZOTERO_USER_ID: ${{ vars.ZOTERO_USER_ID }}
+      EASYSCHOLAR_API_KEY: ${{ secrets.EASYSCHOLAR_API_KEY }}
+      OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - if: github.event_name == 'workflow_dispatch' && !inputs.write
+        run: python -m src.run
+      - if: github.event_name == 'schedule' || inputs.write
+        run: python -m src.run --write

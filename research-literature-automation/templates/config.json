@@ -1,0 +1,16 @@
+{
+  "confirmed": false,
+  "timezone": null,
+  "daily_limit": null,
+  "search_limit": null,
+  "primary_window": null,
+  "primary_days": null,
+  "fallback_days": null,
+  "rank_mode": null,
+  "jcr_quartiles": [],
+  "journal_allowlist": [],
+  "publication_types": [],
+  "pdf_enabled": null,
+  "pdf_max_mb": null,
+  "topics": []
+}
